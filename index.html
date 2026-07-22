@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibinova | Premium Digital Agency & Web Applications</title>
+    <meta name="description" content="Ibinova creates high-end websites, AI applications, and digital products for ambitious brands looking to grow beyond ordinary.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#030308',
+                            dark: '#080811',
+                            card: '#0e0e1a',
+                            violet: '#7c3aed',
+                            blue: '#2563eb',
+                            cyan: '#06b6d4',
+                            glow: '#a855f7',
+                            orange: '#f97316'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Custom Customizations & Glassmorphism Styling */
+        body {
+            background-color: #030308;
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor for custom custom cursor */
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Syne', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .custom-cursor { display: none !important; }
+        }
+
+        .glass-nav {
+            background: rgba(8, 8, 17, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(124, 58, 237, 0.2);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030308;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e1e38;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        /* Custom Cursor Elements */
+        .custom-cursor {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: opacity 0.3s ease;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        .cursor-active .cursor-outline {
+            width: 70px;
+            height: 70px;
+            background-color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* Interactive Card Glow Tracking */
+        .glow-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 50%);
+            left: var(--x, 50%);
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .glow-effect:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-violet selection:text-white">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor">
+        <div class="cursor-dot" id="cursorDot"></div>
+        <div class="cursor-outline" id="cursorOutline"><span id="cursorText"></span></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass-nav rounded-full px-6 py-3">
+            <a href="#" class="flex items-center space-x-2 magnetic-btn">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-brand-violet/30">I</span>
+                <span class="font-heading font-bold text-xl tracking-wider text-white">IBINOVA</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#work" class="hover:text-white transition-colors magnetic-btn hover-trigger" data-cursor="EXPLORE">Work</a>
+                <a href="#services" class="hover:text-white transition-colors magnetic-btn hover-trigger" data-cursor="VIEW">Services</a>
+                <a href="#process" class="hover:text-white transition-colors magnetic-btn hover-trigger" data-cursor="PROCESS">Process</a>
+                <a href="#calculator" class="hover:text-white transition-colors magnetic-btn hover-trigger" data-cursor="CALC">Calculator</a>
+                <a href="#about" class="hover:text-white transition-colors magnetic-btn hover-trigger" data-cursor="ABOUT">About</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#contact" class="magnetic-btn hover-trigger relative group overflow-hidden rounded-full px-6 py-2.5 bg-gradient-to-r from-brand-violet to-brand-blue text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand-violet/40" data-cursor="TALK">
+                    <span class="relative z-10">Start a Project</span>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobileMenuBtn" class="md:hidden text-white p-2 focus:outline-none" aria-label="Toggle Navigation">
+                <i data-lucide="menu" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden fixed inset-x-4 top-20 glass-nav rounded-3xl p-6 border border-white/10 space-y-4 text-center">
+            <a href="#work" class="block text-lg font-medium text-gray-200 hover:text-brand-cyan py-2">Work</a>
+            <a href="#services" class="block text-lg font-medium text-gray-200 hover:text-brand-cyan py-2">Services</a>
+            <a href="#process" class="block text-lg font-medium text-gray-200 hover:text-brand-cyan py-2">Process</a>
+            <a href="#calculator" class="block text-lg font-medium text-gray-200 hover:text-brand-cyan py-2">Calculator</a>
+            <a href="#about" class="block text-lg font-medium text-gray-200 hover:text-brand-cyan py-2">About</a>
+            <a href="#contact" class="block w-full py-3 bg-gradient-to-r from-brand-violet to-brand-blue text-white rounded-full font-semibold shadow-lg">Start a Project</a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden" id="hero">
+            <!-- 3D Canvas Container -->
+            <div id="canvas-container" class="absolute inset-0 z-0 pointer-events-auto"></div>
+
+            <!-- Hero Text Content -->
+            <div class="relative z-10 max-w-5xl mx-auto px-4 text-center pointer-events-none">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card border-brand-violet/30 mb-8 pointer-events-auto opacity-0 hero-anim">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest text-gray-300 font-semibold">High-End Digital Agency</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white mb-8 leading-[1.1] opacity-0 hero-anim">
+                    We Build Digital Experiences That <span class="text-gradient">Explode With Possibility.</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-gray-300 font-normal mb-10 leading-relaxed opacity-0 hero-anim">
+                    Ibinova creates premium websites, AI applications and digital products for ambitious brands ready to grow beyond ordinary.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto opacity-0 hero-anim">
+                    <a href="#contact" class="magnetic-btn hover-trigger w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-brand-violet via-purple-600 to-brand-blue text-white font-semibold shadow-xl shadow-brand-violet/30 hover:scale-105 transition-all duration-300" data-cursor="GO">
+                        Start Your Project
+                    </a>
+                    <a href="#work" class="magnetic-btn hover-trigger w-full sm:w-auto px-8 py-4 rounded-full glass-card hover:bg-white/10 text-white font-semibold transition-all duration-300 border border-white/20" data-cursor="WORK">
+                        Explore Our Work
+                    </a>
+                </div>
+
+                <div class="mt-16 pt-8 border-t border-white/5 opacity-0 hero-anim">
+                    <p class="text-xs uppercase tracking-widest text-gray-400 font-medium">
+                        Trusted by ambitious founders, startups and growing brands worldwide.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-60 hover:opacity-100 transition-opacity">
+                <span class="text-[10px] uppercase tracking-widest text-gray-400">Scroll</span>
+                <div class="w-5 h-8 border-2 border-white/20 rounded-full flex justify-center p-1">
+                    <div class="w-1 h-2 bg-brand-cyan rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="py-28 px-4 sm:px-8 relative" id="services">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Capabilities</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-white">What We Create</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-violet/20 border border-brand-violet/40 flex items-center justify-center text-brand-violet mb-6">
+                            <i data-lucide="layout" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Premium Website Design</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Bespoke 3D visual experiences, high-performance web applications, and immersive brand platforms tailored for conversion.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Custom WebGL & 3D Interactive</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> SEO & Performance Optimized</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan mb-6">
+                            <i data-lucide="cpu" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">AI-Powered Applications</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Integration of custom LLM workflows, intelligent automated systems, dynamic predictive algorithms, and AI agents.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> OpenAI & Custom LLM Pipeline</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Intelligent Agent Workflows</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center text-brand-blue mb-6">
+                            <i data-lucide="smartphone" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Mobile App Development</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Native iOS & Android cross-platform solutions engineered for blazing speed, fluid gestures, and offline reliability.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> React Native & Flutter</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Smooth 60fps Micro-interactions</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 mb-6">
+                            <i data-lucide="layers" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">SaaS Product Development</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Scalable cloud-native architectures, multi-tenant database models, subscription billing, and real-time analytical dashboards.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Subscription Engine Integration</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> High Scalability Microservices</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400 mb-6">
+                            <i data-lucide="figma" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">UI/UX Design Systems</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Comprehensive atomic design component libraries, design documentation, wireframes, and interactive clickable prototypes.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Atomic Token Libraries</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Accessibility Standards (WCAG)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="glass-card glow-effect rounded-3xl p-8 hover-trigger hover-tilt" data-cursor="SERVICE">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange mb-6">
+                            <i data-lucide="compass" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Digital Strategy</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Data-driven product positioning, market launch strategies, conversion funnel optimization, and technical roadmap planning.</p>
+                        <ul class="space-y-2 text-xs text-gray-300 font-medium">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Conversion Rate Architecture</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 text-brand-cyan mr-2"></i> Product Roadmap Planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+        <section class="py-28 px-4 sm:px-8 relative bg-brand-dark/50" id="work">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                    <div>
+                        <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Portfolio</h2>
+                        <h3 class="text-3xl sm:text-5xl font-extrabold text-white">Selected Missions</h3>
+                    </div>
+                    <p class="text-gray-400 max-w-md mt-4 md:mt-0 text-sm">A display of cutting-edge web platforms, SaaS ecosystems, and intelligent digital products built for high growth.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-purple-900/40 to-blue-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-brand-cyan border border-brand-cyan/30">SaaS Platform</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Aether Engine</h4>
+                            <p class="text-gray-400 text-xs mb-4">Cloud analytical platform handling multi-region telemetry data in real-time.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-brand-cyan pt-4 border-t border-white/5">
+                                <span>+240% Speed Upgrade</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-blue-900/40 to-cyan-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-purple-400 border border-purple-500/30">AI Application</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Synapse AI</h4>
+                            <p class="text-gray-400 text-xs mb-4">Autonomous intelligence workspace generating dynamic vector workflows.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-purple-400 pt-4 border-t border-white/5">
+                                <span>3.2x Conversion Boost</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-pink-900/40 to-purple-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-pink-400 border border-pink-500/30">Mobile App</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Orbit Pay</h4>
+                            <p class="text-gray-400 text-xs mb-4">Cross-border crypto-to-fiat mobile wallet with zero latency checkout.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-pink-400 pt-4 border-t border-white/5">
+                                <span>1M+ Mobile Downloads</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-emerald-900/40 to-teal-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-emerald-400 border border-emerald-500/30">Fintech Dashboard</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Vortex Capital</h4>
+                            <p class="text-gray-400 text-xs mb-4">High-frequency trading terminal with real-time WebSockets graph visuals.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 pt-4 border-t border-white/5">
+                                <span>$12B Monthly Flow</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 5 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-amber-900/40 to-orange-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-amber-400 border border-amber-500/30">Luxury Brand</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Aura Timepieces</h4>
+                            <p class="text-gray-400 text-xs mb-4">Interactive 3D configurator showcase for bespoke luxury horology.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-amber-400 pt-4 border-t border-white/5">
+                                <span>60% Drop-off Reduction</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 6 -->
+                    <div class="glass-card rounded-3xl overflow-hidden group hover-trigger" data-cursor="VIEW">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-cyan-900/40 to-blue-900/40 flex items-center justify-center">
+                            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop');"></div>
+                            <div class="absolute inset-0 bg-brand-black/60 group-hover:bg-brand-black/30 transition-all duration-300"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/60 text-brand-cyan border border-brand-cyan/30">E-Commerce</span>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-white mb-2">Nebula Apparel</h4>
+                            <p class="text-gray-400 text-xs mb-4">Next-generation headless commerce solution powered by Next.js & Shopify.</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-brand-cyan pt-4 border-t border-white/5">
+                                <span>+185% Avg Order Value</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED CASE STUDY -->
+        <section class="py-28 px-4 sm:px-8 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="glass-card rounded-[2.5rem] p-8 sm:p-12 md:p-16 relative overflow-hidden border border-brand-violet/30">
+                    <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-violet/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-violet/20 text-brand-cyan border border-brand-violet/40">Featured Case Study</span>
+                            <h3 class="text-3xl sm:text-5xl font-extrabold text-white">How Synapse AI Scaling Rebuilt Conversion Funnels</h3>
+                            
+                            <div class="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+                                <p><strong class="text-white">Client Challenge:</strong> The client struggled with low onboarding completion rates, complex data displays, and slow page loading speed causing high drop-off.</p>
+                                <p><strong class="text-white">Ibinova Solution:</strong> We engineered a high-performance 3D interface with progressive step onboarding, optimized asset delivery pipelines, and AI-driven predictive search.</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-brand-cyan counter" data-target="3.2">0</div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400 mt-1">x Conversion Increase</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-purple-400 counter" data-target="48">0</div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400 mt-1">% Engagement Boost</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-brand-blue counter" data-target="2.1">0</div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400 mt-1">Sec Load Speed</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-pink-400 counter" data-target="60">0</div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400 mt-1">% Drop-off Reduction</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="relative rounded-2xl overflow-hidden glass-card p-4 border border-white/10 shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Case Study Dashboard Mockup" class="rounded-xl w-full object-cover shadow-lg">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-white">Interactive Dashboard Preview</span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section class="py-28 px-4 sm:px-8 relative" id="process">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Methodology</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-white">From Idea to Impact</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">01</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Discover</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Deep dive into market positioning, user persona research, technical requirements, and strategic roadmap development.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">02</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Strategize</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Architecture planning, technical stack selection, wireframing, and conversion funnels mapping.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">03</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Design</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Crafting high-fidelity visual interfaces, 3D assets, fluid interactions, micro-animations, and complete design systems.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">04</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Build</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Clean code development using modern WebGL, React/Next.js, scalable APIs, and automated test suite pipelines.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">05</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Launch</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Rigorous performance auditing, cross-browser stress testing, security hardening, and seamless deployment.</p>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden group">
+                        <span class="text-6xl font-extrabold text-white/5 absolute top-4 right-6 group-hover:text-brand-violet/20 transition-colors">06</span>
+                        <h4 class="text-2xl font-bold text-white mb-3">Scale</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Continuous A/B optimization testing, AI features iteration, capacity scaling, and feature expansions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECT COST CALCULATOR SECTION -->
+        <section class="py-28 px-4 sm:px-8 relative bg-brand-dark/40" id="calculator">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Transparent Estimator</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-white">Project Cost Calculator</h3>
+                    <p class="text-gray-400 text-sm mt-4">Select your scope parameters to estimate investment budget for custom build.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 sm:p-12 border border-brand-violet/20 shadow-2xl">
+                    <div class="space-y-10">
+                        <!-- Step 1: Project Type -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">1. Project Type</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="calcType">
+                                <button type="button" data-value="4000" class="calc-btn active px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-left border border-brand-violet bg-brand-violet/20 text-white transition-all">Business Website</button>
+                                <button type="button" data-value="7000" class="calc-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-left text-gray-300 hover:border-white/20 transition-all">E-commerce Experience</button>
+                                <button type="button" data-value="10000" class="calc-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-left text-gray-300 hover:border-white/20 transition-all">SaaS Platform</button>
+                                <button type="button" data-value="12000" class="calc-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-left text-gray-300 hover:border-white/20 transition-all">AI Web Application</button>
+                                <button type="button" data-value="9000" class="calc-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-left text-gray-300 hover:border-white/20 transition-all">Mobile Application</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Features -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">2. Feature Enhancements</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="calcFeatures">
+                                <button type="button" data-value="2000" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">Custom UI/UX System</button>
+                                <button type="button" data-value="3000" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">Interactive 3D Graphics</button>
+                                <button type="button" data-value="1500" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">User Authentication</button>
+                                <button type="button" data-value="1500" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">Payment Integration</button>
+                                <button type="button" data-value="2500" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">Admin Dashboard</button>
+                                <button type="button" data-value="3500" class="calc-feat-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-medium text-left text-gray-300 hover:border-white/20 transition-all">AI Agent Integration</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Timeline -->
+                        <div>
+                            <label class="block text-sm font-bold text-gray-200 uppercase tracking-wider mb-4">3. Timeline Speed</label>
+                            <div class="grid grid-cols-3 gap-3" id="calcSpeed">
+                                <button type="button" data-mult="1.0" class="calc-speed-btn active px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold border border-brand-violet bg-brand-violet/20 text-white transition-all">Standard (6-8 wks)</button>
+                                <button type="button" data-mult="1.25" class="calc-speed-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-gray-300 hover:border-white/20 transition-all">Priority (4 wks)</button>
+                                <button type="button" data-mult="1.5" class="calc-speed-btn px-4 py-3 rounded-xl glass-card text-xs sm:text-sm font-semibold text-gray-300 hover:border-white/20 transition-all">Express (2 wks)</button>
+                            </div>
+                        </div>
+
+                        <!-- Estimate Result Bar -->
+                        <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                            <div>
+                                <span class="text-xs text-gray-400 uppercase tracking-widest block mb-1">Estimated Investment Range</span>
+                                <div class="text-3xl sm:text-5xl font-black text-white" id="calcEstimate">$4,000 - $6,000</div>
+                            </div>
+                            <a href="#contact" class="magnetic-btn w-full sm:w-auto text-center px-8 py-4 rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan text-white font-semibold shadow-lg hover:shadow-brand-violet/30 transition-all">Get Detailed Proposal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="py-28 px-4 sm:px-8 relative" id="about">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-xs uppercase tracking-widest text-brand-cyan font-bold">About Ibinova</span>
+                        <h3 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">Small Team. <br><span class="text-gradient">Massive Impact.</span></h3>
+                        <p class="text-gray-300 text-base leading-relaxed">
+                            Ibinova brings together strategy, design, technology and AI to create digital products that move businesses forward. We work closely with a limited number of clients so every project receives serious attention.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 pt-6">
+                            <div class="border-l-2 border-brand-violet pl-4">
+                                <div class="text-3xl font-extrabold text-white">50+</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Products Launched</div>
+                            </div>
+                            <div class="border-l-2 border-brand-cyan pl-4">
+                                <div class="text-3xl font-extrabold text-white">12</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Global Markets</div>
+                            </div>
+                            <div class="border-l-2 border-brand-blue pl-4">
+                                <div class="text-3xl font-extrabold text-white">98%</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Client Satisfaction</div>
+                            </div>
+                            <div class="border-l-2 border-purple-400 pl-4">
+                                <div class="text-3xl font-extrabold text-white">8+</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-3xl overflow-hidden glass-card p-2 border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" alt="Agency Studio Team" class="rounded-2xl w-full h-[400px] object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="py-28 px-4 sm:px-8 relative bg-brand-dark/30">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Endorsements</h2>
+                    <h3 class="text-3xl sm:text-5xl font-extrabold text-white">What Our Clients Say</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-between">
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">"Ibinova delivered an extraordinary 3D interface for our platform. Our conversion rates increased overnight."</p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Client" class="w-12 h-12 rounded-full object-cover border border-brand-violet">
+                            <div>
+                                <h5 class="text-white font-bold text-sm">Elena Rostova</h5>
+                                <p class="text-xs text-gray-400">VP Product, Aether Inc</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-between">
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">"The AI application build went smoother than any software project I've managed in the last decade."</p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Client" class="w-12 h-12 rounded-full object-cover border border-brand-cyan">
+                            <div>
+                                <h5 class="text-white font-bold text-sm">Marcus Vance</h5>
+                                <p class="text-xs text-gray-400">Founder, Synapse Labs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="glass-card rounded-3xl p-8 flex flex-col justify-between">
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6">"Unmatched precision, fast delivery, and world-class design sense. Worth every single penny."</p>
+                        <div class="flex items-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" alt="Client" class="w-12 h-12 rounded-full object-cover border border-purple-400">
+                            <div>
+                                <h5 class="text-white font-bold text-sm">Sarah Jenkins</h5>
+                                <p class="text-xs text-gray-400">CMO, Aura Luxury</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & FINAL CTA -->
+        <section class="py-28 px-4 sm:px-8 relative overflow-hidden" id="contact">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-cyan font-bold mb-3">Initiate Mission</h2>
+                    <h3 class="text-3xl sm:text-6xl font-extrabold text-white mb-6">Your Next Big Idea Deserves More Than An Ordinary Website.</h3>
+                    <p class="text-gray-400 text-base">Let's transform your vision into a powerful digital experience.</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 relative">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Name *</label>
+                                <input type="text" required placeholder="John Doe" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-violet transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Email *</label>
+                                <input type="email" required placeholder="john@company.com" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-violet transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Company</label>
+                                <input type="text" placeholder="Company Name" class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-violet transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Estimated Budget</label>
+                                <select class="w-full px-5 py-4 rounded-xl bg-brand-dark border border-white/10 text-white focus:outline-none focus:border-brand-violet transition-colors">
+                                    <option>$2,000 – $5,000</option>
+                                    <option selected>$5,000 – $10,000</option>
+                                    <option>$10,000 – $25,000</option>
+                                    <option>$25,000+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Project Details *</label>
+                            <textarea rows="4" required placeholder="Tell us about your project goals, timelines, and vision..." class="w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-violet transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="magnetic-btn w-full py-5 rounded-xl bg-gradient-to-r from-brand-violet via-purple-600 to-brand-blue text-white font-bold text-lg shadow-xl shadow-brand-violet/30 hover:opacity-90 transition-opacity">
+                            Launch Your Project
+                        </button>
+                    </form>
+
+                    <div id="formSuccess" class="hidden text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white">Transmission Received</h4>
+                        <p class="text-gray-300 text-sm max-w-md mx-auto">Thank you for contacting Ibinova. Our team will review your project requirements and respond within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-16 px-4 sm:px-8 relative z-10 bg-brand-black">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div>
+                <a href="#" class="flex items-center space-x-2 mb-3">
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-violet to-brand-cyan flex items-center justify-center font-bold text-white text-lg">I</span>
+                    <span class="font-heading font-bold text-xl tracking-wider text-white">IBINOVA</span>
+                </a>
+                <p class="text-xs text-gray-400">Designed to go beyond ordinary.</p>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center space-x-6 text-gray-400">
+                <a href="https://www.linkedin.com/in/muhammad-ibrahim-012330420/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors" aria-label="LinkedIn Profile">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="https://www.instagram.com/_ibrahiim.ib/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-violet transition-colors" aria-label="Instagram Profile">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="https://wa.me/923309245704" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors" aria-label="WhatsApp Contact">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="text-xs text-gray-500">
+                &copy; <span id="year"></span> Ibinova Agency. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Set dynamic year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // -------------------------------------------------------------
+        // CUSTOM CURSOR LOGIC
+        // -------------------------------------------------------------
+        const cursor = document.getElementById('customCursor');
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorOutline = document.getElementById('cursorOutline');
+        const cursorText = document.getElementById('cursorText');
+
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        function animateCursor() {
+            outlineX += (mouseX - outlineX) * 0.15;
+            outlineY += (mouseY - outlineY) * 0.15;
+
+            cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover cursor triggers
+        document.querySelectorAll('.hover-trigger').forEach(elem => {
+            elem.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-active');
+                const text = elem.getAttribute('data-cursor') || '';
+                cursorText.textContent = text;
+            });
+            elem.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-active');
+                cursorText.textContent = '';
+            });
+        });
+
+        // Interactive Card Glow Position
+        document.querySelectorAll('.glow-effect').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // -------------------------------------------------------------
+        // THREE.JS INTERACTIVE SUPERNOVA HERO BACKGROUND
+        // -------------------------------------------------------------
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Particle Galaxy / Supernova
+        const particleCount = 3500;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        const colorChoices = [
+            new THREE.Color('#7c3aed'), // Violet
+            new THREE.Color('#2563eb'), // Blue
+            new THREE.Color('#06b6d4'), // Cyan
+            new THREE.Color('#a855f7')  // Glow
+        ];
+
+        for (let i = 0; i < particleCount; i++) {
+            const radius = Math.random() * 2.5 + 0.2;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos((Math.random() * 2) - 1);
+
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+            positions[i * 3 + 2] = radius * Math.cos(phi);
+
+            const chosenColor = colorChoices[Math.floor(Math.random() * colorChoices.length)];
+            colors[i * 3] = chosenColor.r;
+            colors[i * 3 + 1] = chosenColor.g;
+            colors[i * 3 + 2] = chosenColor.b;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        // Mouse Parallax Effect
+        let targetX = 0, targetY = 0;
+        window.addEventListener('mousemove', (e) => {
+            targetX = (e.clientX - window.innerWidth / 2) * 0.0005;
+            targetY = (e.clientY - window.innerHeight / 2) * 0.0005;
+        });
+
+        function renderThree() {
+            particles.rotation.y += 0.0015;
+            particles.rotation.x += 0.0005;
+
+            particles.rotation.y += (targetX - particles.rotation.y) * 0.05;
+            particles.rotation.x += (targetY - particles.rotation.x) * 0.05;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(renderThree);
+        }
+        renderThree();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // -------------------------------------------------------------
+        // GSAP ENTRANCE ANIMATIONS
+        // -------------------------------------------------------------
+        gsap.to('.hero-anim', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out',
+            delay: 0.2
+        });
+
+        // Counter Animation
+        ScrollTrigger.create({
+            trigger: '.counter',
+            onEnter: () => {
+                document.querySelectorAll('.counter').forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    gsap.to(counter, {
+                        innerText: target,
+                        duration: 2,
+                        snap: { innerText: 0.1 },
+                        ease: 'power2.out'
+                    });
+                });
+            }
+        });
+
+        // -------------------------------------------------------------
+        // PROJECT COST CALCULATOR LOGIC
+        // -------------------------------------------------------------
+        let baseCost = 4000;
+        let featureSum = 0;
+        let speedMultiplier = 1.0;
+
+        const calcTypeBtns = document.querySelectorAll('#calcType .calc-btn');
+        const calcFeatBtns = document.querySelectorAll('#calcFeatures .calc-feat-btn');
+        const calcSpeedBtns = document.querySelectorAll('#calcSpeed .calc-speed-btn');
+        const calcEstimate = document.getElementById('calcEstimate');
+
+        function updateEstimate() {
+            const totalLow = Math.round((baseCost + featureSum) * speedMultiplier);
+            const totalHigh = Math.round(totalLow * 1.3);
+            calcEstimate.textContent = `$${totalLow.toLocaleString()} - $${totalHigh.toLocaleString()}`;
+        }
+
+        calcTypeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                calcTypeBtns.forEach(b => {
+                    b.classList.remove('active', 'border-brand-violet', 'bg-brand-violet/20', 'text-white');
+                    b.classList.add('text-gray-300');
+                });
+                btn.classList.add('active', 'border-brand-violet', 'bg-brand-violet/20', 'text-white');
+                baseCost = parseInt(btn.getAttribute('data-value'));
+                updateEstimate();
+            });
+        });
+
+        calcFeatBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                btn.classList.toggle('border-brand-cyan');
+                btn.classList.toggle('bg-brand-cyan/20');
+                btn.classList.toggle('text-white');
+
+                featureSum = 0;
+                document.querySelectorAll('#calcFeatures .calc-feat-btn.active').forEach(activeBtn => {
+                    featureSum += parseInt(activeBtn.getAttribute('data-value'));
+                });
+                updateEstimate();
+            });
+        });
+
+        calcSpeedBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                calcSpeedBtns.forEach(b => {
+                    b.classList.remove('active', 'border-brand-violet', 'bg-brand-violet/20', 'text-white');
+                    b.classList.add('text-gray-300');
+                });
+                btn.classList.add('active', 'border-brand-violet', 'bg-brand-violet/20', 'text-white');
+                speedMultiplier = parseFloat(btn.getAttribute('data-mult'));
+                updateEstimate();
+            });
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('formSuccess').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
